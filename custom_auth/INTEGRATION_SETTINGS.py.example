@@ -1,0 +1,9 @@
+# Merge into your project's settings.py; do not replace all existing settings.
+INSTALLED_APPS += ["custom_auth"]
+
+AUTHENTICATION_BACKENDS = [
+    "custom_auth.backends.EmailBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+API_TOKEN_TTL_SECONDS = 604800  # 7 days
